@@ -252,6 +252,50 @@ footer{padding:2.5rem 5vw calc(2.5rem + env(safe-area-inset-bottom,0px));display
 .testi-link{background:none;border:0;color:var(--cream);font-size:.82rem;font-weight:600;letter-spacing:.04em;display:inline-flex;align-items:center;gap:.35rem;cursor:pointer;padding:0;opacity:.88;transition:opacity .2s,transform .2s;white-space:nowrap}
 .testi-link:hover{opacity:1;transform:translateX(3px)}
 @media(max-width:760px){.testi-grid{grid-template-columns:1fr}}
+#about{overflow:hidden}
+.ab-glow{position:absolute;right:-12vw;top:30%;width:60vw;height:60vw;max-width:900px;max-height:900px;border-radius:50%;background:radial-gradient(circle,rgba(251,238,224,.09),rgba(251,238,224,0) 62%);pointer-events:none;filter:blur(10px)}
+.ab-stage{position:relative;display:grid;grid-template-columns:1fr 1.08fr;gap:clamp(2.5rem,6vw,6rem);align-items:center;margin-top:clamp(4rem,9vw,7rem)}
+.ab-copy{display:flex;flex-direction:column;gap:2.2rem}
+.ab-lead{font-size:clamp(1.25rem,2vw,1.6rem);line-height:1.45;letter-spacing:-.02em;color:#fff;margin:0;max-width:26ch}
+.ab-lead em{font-family:'Pinyon Script',cursive;font-style:normal;color:var(--cream);font-size:1.35em;line-height:.8}
+.ab-pillars{list-style:none;margin:0;padding:0;border-top:1px solid rgba(255,255,255,.12)}
+.ab-pillars li{display:grid;grid-template-columns:3.2rem 1fr;gap:.4rem 1rem;padding:1.25rem 0;border-bottom:1px solid rgba(255,255,255,.12);transition:padding .45s var(--ease)}
+.ab-pillars li:hover{padding-left:.6rem}
+.ab-pillars b{grid-row:span 2;font-size:12px;letter-spacing:.22em;color:var(--cream);padding-top:.3rem}
+.ab-pillars h3{font-size:1.08rem;letter-spacing:-.015em;margin:0;font-weight:700}
+.ab-pillars p{margin:0;font-size:.92rem;line-height:1.6;opacity:.62}
+.ab-cta{display:flex;flex-wrap:wrap;gap:.9rem;align-items:center}
+.ab-reels{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:clamp(.9rem,2vw,1.6rem);align-items:start}
+.ab-reel{position:relative;aspect-ratio:9/16;border-radius:26px;overflow:hidden;background:#0d0e10;border:1px solid rgba(255,255,255,.14);box-shadow:0 30px 70px rgba(0,0,0,.5);isolation:isolate}
+.ab-reel.offset{margin-top:clamp(3rem,8vw,6.5rem)}
+.ab-reel video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.ab-reel:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25) 0%,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 55%,rgba(0,0,0,.78) 100%);pointer-events:none;transition:opacity .5s var(--ease)}
+.ab-reel.playing:after{opacity:0}
+.ab-chip{position:absolute;top:14px;left:14px;z-index:2;display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:99px;background:rgba(19,20,21,.6);border:1px solid rgba(251,238,224,.24);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fbeee0;font-size:10.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
+.ab-chip i{width:6px;height:6px;border-radius:50%;background:#ff5d5d;box-shadow:0 0 0 0 rgba(255,93,93,.6);animation:abLive 1.8s infinite}
+@keyframes abLive{0%{box-shadow:0 0 0 0 rgba(255,93,93,.55)}70%{box-shadow:0 0 0 8px rgba(255,93,93,0)}100%{box-shadow:0 0 0 0 rgba(255,93,93,0)}}
+.ab-cap{position:absolute;left:18px;right:18px;bottom:18px;z-index:2;transition:opacity .45s var(--ease),transform .45s var(--ease)}
+.ab-reel.playing .ab-cap{opacity:0;transform:translateY(10px);pointer-events:none}
+.ab-cap h4{margin:0;font-size:1.05rem;font-weight:700;letter-spacing:-.01em;color:#fff}
+.ab-cap span{display:block;margin-top:.25rem;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--cream);opacity:.85}
+.ab-play{position:absolute;inset:0;z-index:3;display:grid;place-items:center;background:none;border:0;cursor:pointer}
+.ab-play span{position:relative;width:74px;height:74px;border-radius:50%;background:var(--cream);color:#111;display:grid;place-items:center;transition:transform .45s var(--ease),background .3s}
+.ab-play span:before{content:'';position:absolute;inset:-10px;border-radius:50%;border:1px solid rgba(251,238,224,.55);animation:abRing 2.4s var(--ease) infinite}
+.ab-play svg{width:22px;height:22px;margin-left:4px}
+.ab-play:hover span{transform:scale(1.08);background:#fff}
+.ab-reel.playing .ab-play{display:none}
+@keyframes abRing{0%{transform:scale(.9);opacity:1}100%{transform:scale(1.35);opacity:0}}
+.ab-sound,.ab-toggle{position:absolute;bottom:14px;z-index:4;width:40px;height:40px;border-radius:50%;background:rgba(19,20,21,.62);border:1px solid rgba(251,238,224,.28);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fbeee0;display:grid;place-items:center;transition:.3s;cursor:pointer}
+.ab-sound{right:14px}
+.ab-toggle{right:62px}
+.ab-sound:hover,.ab-toggle:hover{background:#fbeee0;color:#111}
+.ab-sound svg,.ab-toggle svg{width:17px;height:17px}
+.ab-sound .on{display:none}.ab-sound.unmuted .on{display:block}.ab-sound.unmuted .off{display:none}
+.ab-toggle .res{display:none}.ab-toggle.paused .res{display:block;margin-left:2px}.ab-toggle.paused .pse{display:none}
+.ab-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-top:clamp(4rem,8vw,6rem);padding-top:2.4rem;border-top:1px solid rgba(255,255,255,.14)}
+.ab-stats b{display:block;font-size:clamp(2.4rem,5vw,4.2rem);font-weight:800;letter-spacing:-.05em;line-height:1;color:var(--cream)}
+.ab-stats span{display:block;margin-top:.7rem;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;opacity:.58}
+@media(max-width:900px){.ab-stage{grid-template-columns:1fr}.ab-reels{order:-1}.ab-reel{border-radius:20px}.ab-play span{width:60px;height:60px}.ab-stats{grid-template-columns:1fr 1fr 1fr;gap:1rem}.ab-stats span{font-size:.68rem;letter-spacing:.1em}}
 </style>
 </head>
 <body>
@@ -277,8 +321,40 @@ footer{padding:2.5rem 5vw calc(2.5rem + env(safe-area-inset-bottom,0px));display
  </div>
 </div>
 
-<section id="about"><div class="eyebrow rv">About the studio</div>
+<section id="about"><div class="ab-glow" aria-hidden="true"></div><div class="eyebrow rv">About the studio</div>
  <div class="two"><h2 class="t rv">Homes that listen to the <em>land</em> before they speak.</h2><p class="rv" style="--d:.15s">DM Design Studio is an architecture and interiors practice. We begin with the slope, the light and the weather, then draw the smallest building that does the most for the people inside it. Concrete, timber and glass are left honest, so every project ages with grace.</p></div>
+ <div class="ab-stage">
+  <div class="ab-copy">
+   <p class="ab-lead rv">One studio, from the first <em>sketch</em> to the day we hand you the keys.</p>
+   <ul class="ab-pillars">
+    <li class="rv" style="--d:.04s"><b>01</b><h3>Listen first</h3><p>The site, the light and the way you live shape every line we draw.</p></li>
+    <li class="rv" style="--d:.08s"><b>02</b><h3>Draw less, do more</h3><p>The smallest, smartest plan that gives the most to the people inside.</p></li>
+    <li class="rv" style="--d:.12s"><b>03</b><h3>Honest materials</h3><p>Concrete, timber and glass left true, so every home ages with grace.</p></li>
+    <li class="rv" style="--d:.16s"><b>04</b><h3>Built by our own hands</h3><p>Architecture, interiors, joinery and finishes, all under one roof.</p></li>
+   </ul>
+   <div class="ab-cta rv" style="--d:.2s"><a class="btn" href="#contact">Start your project ⟶</a><a class="btn-ghost" href="#projects">See our work</a></div>
+  </div>
+  <div class="ab-reels">
+   <figure class="ab-reel rv" id="ab-film" style="margin:0">
+    <video playsinline preload="metadata" src="assets/About/about-1.mp4#t=0.5"></video>
+    <span class="ab-chip">Studio Film</span>
+    <button type="button" class="ab-play" aria-label="Play the studio film"><span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12.5-7.5z"/></svg></span></button>
+    <figcaption class="ab-cap"><h4>Inside DM Design Studio</h4><span>Watch our story · 1:31</span></figcaption>
+   </figure>
+   <figure class="ab-reel offset rv" id="ab-reel" style="margin:0;--d:.12s">
+    <video data-ambient muted loop playsinline preload="none" src="assets/About/about-2.mp4"></video>
+    <span class="ab-chip"><i></i>On site</span>
+    <figcaption class="ab-cap" style="right:112px"><h4>Crafted in detail</h4><span>From site to finish</span></figcaption>
+    <button type="button" class="ab-toggle" aria-label="Pause video"><svg class="pse" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="res" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12.5-7.5z"/></svg></button>
+    <button type="button" class="ab-sound" aria-label="Turn sound on"><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m22 9-6 6M16 9l6 6"/></svg><svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg></button>
+   </figure>
+  </div>
+ </div>
+ <div class="ab-stats">
+  <div class="rv"><b data-count="projects">0</b><span>Featured projects</span></div>
+  <div class="rv" style="--d:.08s"><b data-count="services">0</b><span>In-house services</span></div>
+  <div class="rv" style="--d:.16s"><b>1</b><span>Studio, sketch to handover</span></div>
+ </div>
 </section>
 
 <section id="projects">
@@ -638,8 +714,47 @@ $$('#projects .flt').forEach(function(btn){btn.addEventListener('click',function
 
 /* detail view rendering */
 var currentHash='';
-function stopVideos(except){document.querySelectorAll('video').forEach(function(v){if(v!==except)v.pause()})}
-document.addEventListener('play',function(e){if(e.target&&e.target.tagName==='VIDEO')stopVideos(e.target)},true);
+function stopVideos(except){document.querySelectorAll('video').forEach(function(v){if(v!==except&&!(v.hasAttribute('data-ambient')&&v.muted))v.pause()})}
+document.addEventListener('play',function(e){var v=e.target;if(v&&v.tagName==='VIDEO'&&!(v.hasAttribute('data-ambient')&&v.muted))stopVideos(v)},true);
+/* about: studio film + ambient reel + counters */
+(function(){
+ var film=$('#ab-film'),reel=$('#ab-reel');
+ if(film){
+  var fv=film.querySelector('video');
+  film.querySelector('.ab-play').addEventListener('click',function(){fv.controls=true;fv.muted=false;var p=fv.play();if(p&&p.catch)p.catch(function(){})});
+  fv.addEventListener('play',function(){film.classList.add('playing')});
+  fv.addEventListener('pause',function(){if(!fv.ended)film.classList.remove('playing')});
+  fv.addEventListener('ended',function(){film.classList.remove('playing');fv.controls=false;fv.currentTime=.5});
+ }
+ if(reel){
+  var rv=reel.querySelector('video'),snd=reel.querySelector('.ab-sound'),tgl=reel.querySelector('.ab-toggle'),seen=false,userPaused=false;
+  function syncToggle(){var p=rv.paused;tgl.classList.toggle('paused',p);tgl.setAttribute('aria-label',p?'Resume video':'Pause video')}
+  rv.addEventListener('play',syncToggle);rv.addEventListener('pause',syncToggle);syncToggle();
+  if('IntersectionObserver' in window){
+   new IntersectionObserver(function(es){es.forEach(function(e){
+    if(e.isIntersecting){if(!userPaused&&(!reduce||seen)){var p=rv.play();if(p&&p.catch)p.catch(function(){})}seen=true}
+    else rv.pause();
+   })},{threshold:.35}).observe(reel);
+  }
+  tgl.addEventListener('click',function(){
+   if(rv.paused){userPaused=false;if(!rv.muted)stopVideos(rv);var p=rv.play();if(p&&p.catch)p.catch(function(){})}
+   else{userPaused=true;rv.pause()}
+  });
+  snd.addEventListener('click',function(){
+   rv.muted=!rv.muted;snd.classList.toggle('unmuted',!rv.muted);snd.setAttribute('aria-label',rv.muted?'Turn sound on':'Turn sound off');
+   if(!rv.muted){userPaused=false;stopVideos(rv);var p=rv.play();if(p&&p.catch)p.catch(function(){})}
+  });
+ }
+ var counts={projects:$$('#proj-grid .stack-item').length,services:$$('#services .srv-item').length};
+ $$('[data-count]').forEach(function(el){
+  var to=counts[el.dataset.count]||0;el.textContent=reduce?to:0;if(reduce)return;
+  var done=false,io2=new IntersectionObserver(function(es){es.forEach(function(e){
+   if(!e.isIntersecting||done)return;done=true;io2.disconnect();
+   var t0=performance.now(),d=1400;
+   (function step(t){var k=Math.min(1,(t-t0)/d);el.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(step)})(t0);
+  })},{threshold:.6});io2.observe(el);
+ });
+})();
 $$('[data-open-proj]').forEach(function(b){b.addEventListener('click',function(){openProject(b.dataset.openProj)})});
 function openProject(slug,skipHash){
  var p=PROJECTS[slug];if(!p)return;
